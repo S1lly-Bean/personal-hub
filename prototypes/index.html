@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人工作台与简历站 — 风格选型对比</title>
+  <style>
+    :root { --bg: #f8f9fa; --card: #fff; --border: #dadce0; --text: #202124; --muted: #5f6368; --accent: #1a73e8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font: 15px/1.6 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); padding: 48px 24px; }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    h1 { font-size: 24px; font-weight: 600; margin-bottom: 8px; }
+    p.sub { color: var(--muted); margin-bottom: 32px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 12px; transition: border-color .15s; text-decoration: none; color: inherit; }
+    .card:hover { border-color: var(--accent); }
+    .swatch { display: flex; gap: 6px; }
+    .dot { width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(0,0,0,.1); }
+    .tag { font-size: 12px; color: var(--muted); background: #f1f3f4; padding: 2px 8px; border-radius: 999px; width: fit-content; }
+    h2 { font-size: 17px; font-weight: 600; }
+    .desc { font-size: 14px; color: var(--muted); flex: 1; }
+    .cta { font-size: 14px; font-weight: 500; color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>个人管理系统 + 简历展示站：3 套前端风格原型</h1>
+    <p class="sub">均遵循反“AI 风”克制原则（零渐变、零光球、零毛玻璃），点击下方卡片直接体验不同视觉与交互布局：</p>
+    <div class="grid">
+      <a class="card" href="./style-a-workspace.html">
+        <span class="tag">方案 A · 推荐默认</span>
+        <div class="swatch">
+          <span class="dot" style="background:#f8f9fa"></span>
+          <span class="dot" style="background:#ffffff"></span>
+          <span class="dot" style="background:#1a73e8"></span>
+          <span class="dot" style="background:#e8f0fe"></span>
+        </div>
+        <h2>Google Workspace 办公风格</h2>
+        <p class="desc">复刻 Google Docs / Drive 经典三区布局：顶部胶囊搜索框、左侧圆角蓝底导航、中间白纸内容区，最清爽耐看。</p>
+        <span class="cta">打开预览 →</span>
+      </a>
+      <a class="card" href="./style-b-swiss-dev.html">
+        <span class="tag">方案 B · 工程师极简</span>
+        <div class="swatch">
+          <span class="dot" style="background:#ffffff"></span>
+          <span class="dot" style="background:#f4f4f5"></span>
+          <span class="dot" style="background:#18181b"></span>
+          <span class="dot" style="background:#e4e4e7"></span>
+        </div>
+        <h2>瑞士网格 / 极简开发者风</h2>
+        <p class="desc">高信息密度、黑白灰中性色、锐利 1px 细线分割、类 Linear / Notion 表格视图，极显专业技术感。</p>
+        <span class="cta">打开预览 →</span>
+      </a>
+      <a class="card" href="./style-c-editorial.html">
+        <span class="tag">方案 C · 暖纸工作室</span>
+        <div class="swatch">
+          <span class="dot" style="background:#faf9f6"></span>
+          <span class="dot" style="background:#f2efe9"></span>
+          <span class="dot" style="background:#2f5d50"></span>
+          <span class="dot" style="background:#1f2328"></span>
+        </div>
+        <h2>暖纸编排 / 个人数字工作室</h2>
+        <p class="desc">微暖纸张底色 + 墨绿低饱和点缀 + 杂志化宽松留白，兼顾简历展示与长时间资料阅读的护眼体验。</p>
+        <span class="cta">打开预览 →</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

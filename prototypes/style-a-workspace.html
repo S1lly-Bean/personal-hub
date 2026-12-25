@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>方案 A · Google Workspace 风格原型</title>
+  <link rel="stylesheet" href="./style-a.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">● 个人工作台 · Hub</div>
+    <div class="search">
+      <span>🔍</span>
+      <input type="text" placeholder="搜索个人项目、收藏网站、本地素材..." />
+      <span class="kbd">Ctrl K</span>
+    </div>
+    <div class="actions">
+      <button class="btn" id="toggleAdmin">切换：管理员模式</button>
+      <button class="btn" id="toggleTheme">深浅色</button>
+      <a class="btn" href="./index.html">返回选型</a>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="nav-label">公开展示</div>
+      <a class="nav-item active" href="#"><span>个人简历</span><span class="pill">公开</span></a>
+      <a class="nav-item" href="#"><span>项目与交互实验</span><span>4</span></a>
+      <a class="nav-item" href="#"><span>精选网络资料</span><span>28</span></a>
+      <div class="nav-label">本人专属 (本地/私有)</div>
+      <a class="nav-item" href="#"><span>私有书签剪藏</span><span>🔒</span></a>
+      <a class="nav-item" href="#"><span>本地素材库</span><span>🔒</span></a>
+    </aside>
+
+    <main class="main">
+      <div class="paper">
+        <div class="admin-bar" id="adminBar">
+          <input type="url" placeholder="粘贴任意网页 URL，自动抓取标题与简介并入库..." />
+          <button class="btn btn-primary">+ 抓取并收藏</button>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h1 style="font-size:20px;font-weight:600;">张三 · 前端 / 全栈学习者</h1>
+            <p class="row-sub">专注 Web 工程化、可视化交互与自建效率工具 · Ubuntu + Docker 自托管</p>
+          </div>
+          <button class="btn">导出 PDF 简历</button>
+        </div>
+
+        <h2 style="font-size:14px;color:var(--muted);margin:16px 0 8px;">代表项目与交互链接</h2>
+        <div class="list">
+          <div class="row">
+            <div>
+              <a class="row-title" href="#">个人资料管理与简历站（当前项目）</a>
+              <div class="row-sub">Next.js + SQLite FTS5 + Docker 自动化部署，支持 URL 元数据抓取与权限隔离</div>
+            </div>
+            <span class="pill">全栈 / 运行中</span>
+            <a class="btn" href="#">在线体验</a>
+          </div>
+          <div class="row">
+            <div>
+              <a class="row-title" href="#">数据结构交互式可视化实验</a>
+              <div class="row-sub">在浏览器里单步调试链表、二叉树与图搜索过程的小工具</div>
+            </div>
+            <span class="pill">交互实验</span>
+            <a class="btn" href="#">打开演示</a>
+          </div>
+        </div>
+
+        <h2 style="font-size:14px;color:var(--muted);margin:24px 0 8px;">最近收集的网络资料</h2>
+        <div class="list">
+          <div class="row">
+            <div>
+              <a class="row-title" href="#">MDN Web Docs — 现代 CSS 布局完整指南</a>
+              <div class="row-sub">developer.mozilla.org · 备注：Grid 与容器查询速查手册</div>
+            </div>
+            <span class="pill">CSS</span>
+            <span class="row-sub">2026-12-25</span>
+          </div>
+          <div class="row">
+            <div>
+              <a class="row-title" href="#">Docker 官方多阶段构建最佳实践</a>
+              <div class="row-sub">docs.docker.com · 备注：减小 Node.js 镜像体积到 120MB 以内</div>
+            </div>
+            <span class="pill">运维</span>
+            <span class="row-sub">2026-12-24</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>
+    document.getElementById('toggleTheme').onclick = () => {
+      document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? '' : 'dark';
+    };
+    document.getElementById('toggleAdmin').onclick = (e) => {
+      const bar = document.getElementById('adminBar');
+      const on = bar.classList.toggle('show');
+      e.target.textContent = on ? '当前：管理员模式' : '切换：管理员模式';
+    };
+  </script>
+</body>
+</html>

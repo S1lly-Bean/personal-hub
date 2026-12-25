@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Next.js / Build outputs
+.next/
+out/
+build/
+dist/
+
+# Environment & Secrets (never commit!)
+.env
+.env.*
+!.env.example
+
+# Local database & private assets (privacy protection)
+data/
+*.db
+*.db-shm
+*.db-wal
+private/
+local-assets/
+uploads/private/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

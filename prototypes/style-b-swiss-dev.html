@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>方案 B · 瑞士网格 / 极简开发者风原型</title>
+  <link rel="stylesheet" href="./style-b.css" />
+</head>
+<body>
+  <header class="topbar">
+    <span class="mono" style="font-weight:700;">WORKSPACE / v1.0</span>
+    <span style="color:var(--border)">|</span>
+    <div class="search">
+      <input type="text" placeholder="Filter links, projects, assets..." />
+      <span class="mono" style="color:var(--muted)">⌘K</span>
+    </div>
+    <div class="actions">
+      <button class="btn" id="toggleAdmin">Admin: OFF</button>
+      <button class="btn" id="toggleTheme">Theme</button>
+      <a class="btn" href="./index.html">返回选型</a>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="nav-head">PUBLIC</div>
+      <a class="nav-link active" href="#"><span>01 / Resume</span></a>
+      <a class="nav-link" href="#"><span>02 / Projects</span><span class="mono">04</span></a>
+      <a class="nav-link" href="#"><span>03 / Bookmarks</span><span class="mono">28</span></a>
+      <div class="nav-head">PRIVATE (LOCAL)</div>
+      <a class="nav-link" href="#"><span>04 / Inbox Links</span><span class="mono">12</span></a>
+      <a class="nav-link" href="#"><span>05 / Local Assets</span><span class="mono">64</span></a>
+    </aside>
+
+    <main class="main">
+      <div class="container">
+        <div class="admin-box" id="adminBox">
+          <input type="url" placeholder="https://example.com — 粘贴网址自动解析并入库" />
+          <button class="btn btn-solid">Add Entry</button>
+        </div>
+
+        <div class="header-grid">
+          <div>
+            <h1 style="font-size:22px;font-weight:600;letter-spacing:-.02em;">张三 — Software Builder</h1>
+            <p style="color:var(--muted);margin-top:4px;">个人简历、开源/交互实验索引与网络资料管理库 · 自托管于 Ubuntu Docker</p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <a class="btn" href="#">GitHub</a>
+            <button class="btn btn-solid">Download PDF</button>
+          </div>
+        </div>
+
+        <div class="mono" style="color:var(--muted);margin-bottom:6px;">PROJECTS & INTERACTIVE DEMOS</div>
+        <table class="table">
+          <thead>
+            <tr><th>名称</th><th>技术栈</th><th>状态</th><th>操作</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>个人资料管理与简历站</strong><div style="color:var(--muted);font-size:12px;">带权限隔离的 URL 收藏库与本地素材索引</div></td>
+              <td><span class="badge">Next.js</span> <span class="badge">SQLite</span> <span class="badge">Docker</span></td>
+              <td><span class="mono">LIVE</span></td>
+              <td><a class="btn" href="#">View →</a></td>
+            </tr>
+            <tr>
+              <td><strong>数据结构交互实验室</strong><div style="color:var(--muted);font-size:12px;">图谱、倒排索引与排序算法交互演示</div></td>
+              <td><span class="badge">TypeScript</span> <span class="badge">Canvas</span></td>
+              <td><span class="mono">DEMO</span></td>
+              <td><a class="btn" href="#">Launch →</a></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="mono" style="color:var(--muted);margin:26px 0 6px;">CURATED WEB RESOURCES</div>
+        <table class="table">
+          <tbody>
+            <tr>
+              <td><strong>MDN Web Docs — CSS Grid & Subgrid</strong></td>
+              <td><span class="badge">CSS</span></td>
+              <td class="mono" style="color:var(--muted)">developer.mozilla.org</td>
+              <td class="mono" style="color:var(--muted)">2026-12-25</td>
+            </tr>
+            <tr>
+              <td><strong>Docker Multi-stage Builds Guide</strong></td>
+              <td><span class="badge">Docker</span></td>
+              <td class="mono" style="color:var(--muted)">docs.docker.com</td>
+              <td class="mono" style="color:var(--muted)">2026-12-24</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <script>
+    document.getElementById('toggleTheme').onclick = () => {
+      document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? '' : 'dark';
+    };
+    document.getElementById('toggleAdmin').onclick = (e) => {
+      const on = document.getElementById('adminBox').classList.toggle('show');
+      e.target.textContent = on ? 'Admin: ON' : 'Admin: OFF';
+    };
+  </script>
+</body>
+</html>

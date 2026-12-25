@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>方案 C · 暖纸编排 / 个人数字工作室原型</title>
+  <link rel="stylesheet" href="./style-c.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="aside">
+      <div class="brand">个人工作室 · Studio</div>
+      <input class="search" type="text" placeholder="搜索简历、项目、收藏..." />
+      <nav class="menu">
+        <a class="active" href="#">个人简介与简历</a>
+        <a href="#">项目与交互作品</a>
+        <a href="#">网络资料剪藏</a>
+        <a href="#">本地素材仓库 🔒</a>
+      </nav>
+      <div class="aside-foot">
+        <button class="btn" id="toggleAdmin">管理员模式</button>
+        <button class="btn" id="toggleTheme">深浅色</button>
+        <a class="btn" href="./index.html">返回选型</a>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="admin-panel" id="adminPanel">
+        <input type="url" placeholder="粘贴想要收集的网站链接，自动抓取标题与摘要..." />
+        <button class="btn btn-accent">收录到资料库</button>
+      </div>
+
+      <section class="hero">
+        <h1>你好，我是张三</h1>
+        <p>这里既是我的在线简历与交互作品展厅，也是我日常收集网络资料与整理本地素材的私人工作台。</p>
+      </section>
+
+      <h2 style="font-size:15px;color:var(--muted);">精选项目与交互实验</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>个人管理与简历系统</h3>
+          <p>基于 Next.js + SQLite + Docker 搭建的自托管个人主页，支持访客只读展示与本人后台实时录入。</p>
+          <span class="tag">Next.js</span> <span class="tag">SQLite</span> <span class="tag">Docker</span>
+        </article>
+        <article class="card">
+          <h3>交互式算法与工具实验区</h3>
+          <p>用 TypeScript 与 Canvas 编写的小工具集合，可在浏览器里直接运行与交互。</p>
+          <span class="tag">交互实验</span> <span class="tag">TypeScript</span>
+        </article>
+      </div>
+
+      <h2 style="font-size:15px;color:var(--muted);margin-bottom:8px;">近期收录的网络资料</h2>
+      <div class="bookmark">
+        <div><a href="#">MDN Web Docs — 现代 CSS 布局完整指南</a><div style="font-size:13px;color:var(--muted);">Grid、Flexbox 与容器查询的权威参考</div></div>
+        <span class="tag">前端基础</span>
+      </div>
+      <div class="bookmark">
+        <div><a href="#">Docker 多阶段构建与镜像瘦身实践</a><div style="font-size:13px;color:var(--muted);">Ubuntu 服务器部署 Node.js 应用必备</div></div>
+        <span class="tag">服务器运维</span>
+      </div>
+    </main>
+  </div>
+  <script>
+    document.getElementById('toggleTheme').onclick = () => {
+      document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? '' : 'dark';
+    };
+    document.getElementById('toggleAdmin').onclick = (e) => {
+      const on = document.getElementById('adminPanel').classList.toggle('show');
+      e.target.textContent = on ? '退出管理' : '管理员模式';
+    };
+  </script>
+</body>
+</html>
